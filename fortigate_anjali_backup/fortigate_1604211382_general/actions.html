@@ -1,0 +1,372 @@
+<style>
+
+    .fortigatePluginlistIps p{
+		cursor: pointer;
+		color: #fff;
+	}
+	.pluginActionBlocked{
+		margin:0
+	}
+	.fortigatePluginlistIps p::before{
+		content: ">";
+		margin-right: 0.5rem;
+	}
+
+    #fortigatePluginActionsDiv .table>tbody>tr>td, #fortigatePluginActionsDiv .table>tbody>tr>th, #fortigatePluginActionsDiv .table>tfoot>tr>td, #fortigatePluginActionsDiv .table>tfoot>tr>th, #fortigatePluginActionsDiv .table>thead>tr>td, #fortigatePluginActionsDiv .table>thead>tr>th {
+		border-right: 1px solid #302d2d;
+		border-bottom: 1px solid #302d2d;
+		font-size: 11px;
+		color: #ffffff;
+		vertical-align: middle;
+	}
+
+	#fortigatePluginActionsDiv .table{
+		border: 1px solid #302d2d
+	}
+	
+	#fortigatePluginActionsDiv{
+		color: #fff;
+	}
+
+	#fortigatePluginActionsDiv a{
+		color: #fff;
+	}
+
+	#fortigatePluginActionsDiv .row{
+		margin: 1rem 0;
+	}
+
+    #pluginActionViewModal label.error {
+        color: red;
+        font-weight: normal;
+    }
+
+</style>
+
+<!-- <div class="fortigatePluginlistIps"></div> -->
+
+<div class="fortigatePluginFrontendActionForm">
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <label>Select IP to block</label>
+            <br>
+            <select class="form-control" name="ipToBlock" required>
+            </select>
+        </div>  
+    </div>
+
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <label>Firewall</label>
+            <br>
+            <select class="form-control" name="fgFirewall" required>
+            </select>
+        </div>  
+    </div>
+
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <label>Vdom</label>
+            <br>
+            <select class="form-control" name="vdom" required>
+            </select>
+        </div>  
+    </div>
+
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <label>Address Group</label>
+            <br>
+            <select class="form-control" name="addressGroup" required>
+            </select>
+        </div>  
+    </div>
+
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <button type="button" class="btn btn-login anomalyBtn" style="width:auto;" onclick="blockIpInfortigatePlugin(event)">Block</button>
+        </div>  
+    </div>
+</div>
+
+
+<script>
+    var anomalyData =""
+    var pluginId = "__pluginId__"
+    anomalyData = JSON.parse(decodeURIComponent($('.pluginActionTemplateDiv').attr("data-rawdata")))
+    $('.fortigatePluginFrontendActionForm select[name=ipToBlock]').append($('<option>', {
+        value: anomalyData.ip+"___sip",
+        text : "Source IP: " +anomalyData.ip
+    }));
+    $('.fortigatePluginFrontendActionForm select[name=ipToBlock]').append($('<option>', {
+        value: anomalyData.dip+"___dip",
+        text : "Destination IP: " +anomalyData.dip
+    }));
+
+    $('.fortigatePluginFrontendActionForm select[name=fgFirewall]').html("").append($('<option>', {
+            value: "",
+            text : "Select Firewall"
+        }));
+
+    $('.fortigatePluginFrontendActionForm select[name=vdom]').html("").append($('<option>', {
+        value: "",
+        text : "Select Vdom"
+    }));
+
+    $('.fortigatePluginFrontendActionForm select[name=addressGroup]').html("").append($('<option>', {
+        value: "",
+        text : "Select Address Group"
+    }));
+
+
+    getFirewallsFromfortigatePlugin()
+
+
+    $('.fortigatePluginFrontendActionForm select[name=fgFirewall]').on('change', function() {
+        getvdomFromfortigatePlugin()
+    });
+
+    $('.fortigatePluginFrontendActionForm select[name=vdom]').on('change', function() {
+        getAddressGroupFromfortigatePlugin()
+    });
+
+    
+
+    function getFirewallsFromfortigatePlugin(){
+
+        $('.fortigatePluginFrontendActionForm select[name=fgFirewall]').html("").append($('<option>', {
+            value: "",
+            text : "Select Firewall"
+        }));
+
+        $.ajax({
+
+            url: "/plugin/"+pluginId+"/getActionDataForFrontend/" ,
+            data: { plugin: pluginId },
+            dataType: 'json',
+            type:"POST",
+            headers: { "X-CSRFToken": getCookie("csrftoken") },
+            beforeSend: function(){
+                $(".ajax-loader-360").show();
+            },
+            complete: function(){
+                $(".ajax-loader-360").hide();
+            },
+            success:function(res){
+                // console.log(res)
+                if(res.msg === "success"){
+                    var pData = res.data;
+                    if(pData.settings) {
+                        $.each(pData.settings, function (k, v) {
+                            $('.fortigatePluginFrontendActionForm select[name=fgFirewall]').append($('<option>', {
+                                value: v.name +"___"+ v.ip,
+                                text : v.name +" - "+ v.ip
+                            }));
+                        })
+                    }
+
+                    // getvdomFromfortigatePlugin()
+                    
+                    
+                } else{
+                    toastr.error('Something went wrong. Please try again later.', 'Error', {
+                        positionClass: 'toast-bottom-right',
+                        progressBar: true,
+                    })
+                }
+            }
+        });
+    }
+
+
+    function getvdomFromfortigatePlugin(){
+
+        $('.fortigatePluginFrontendActionForm select[name=vdom]').html("").append($('<option>', {
+            value: "",
+            text : "Select Vdom"
+        }));
+
+        $('.fortigatePluginFrontendActionForm select[name=addressGroup]').html("").append($('<option>', {
+            value: "",
+            text : "Select Address Group"
+        }));
+
+
+
+        var firewallInfo = $('.fortigatePluginFrontendActionForm select[name=fgFirewall]').val();
+        var splitedData = firewallInfo.split('___')
+        var firewallIp = splitedData[1]
+        var firewallName = splitedData[0]
+        if(firewallIp && firewallName) {
+
+            $.ajax({
+
+                url: "/plugin/"+pluginId+"/getvdom/" ,
+                data: { plugin: pluginId, firewallIp: firewallIp, firewallName: firewallName },
+                dataType: 'json',
+                type:"POST",
+                headers: { "X-CSRFToken": getCookie("csrftoken") },
+                beforeSend: function(){
+                    $(".ajax-loader-360").show();
+                },
+                complete: function(){
+                    $(".ajax-loader-360").hide();
+                },
+                success:function(json){1
+
+                    if(json.length > 0){
+       
+                        $.each(json, function (k, v) {
+                            $('.fortigatePluginFrontendActionForm select[name=vdom]').append($('<option>', {
+                                value: v,
+                                text : v
+                            }));
+                        })
+
+                        // getAddressGroupFromfortigatePlugin()
+
+                    } else{
+                        toastr.error('Something went wrong. Please try again later.', 'Error', {
+                            positionClass: 'toast-bottom-right',
+                            progressBar: true,
+                        })
+                    }
+                }
+            });
+    
+        }
+    }
+
+    
+    function getAddressGroupFromfortigatePlugin(){
+
+        $('.fortigatePluginFrontendActionForm select[name=addressGroup]').html("").append($('<option>', {
+            value: "",
+            text : "Select Address Group"
+        }));
+
+
+        var firewallInfo = $('.fortigatePluginFrontendActionForm select[name=fgFirewall]').val();
+        var splitedData = firewallInfo.split('___')
+        var firewallIp = splitedData[1]
+        var firewallName = splitedData[0]
+        var vdom = $('.fortigatePluginFrontendActionForm select[name=vdom]').val()
+        if(firewallIp && firewallName) {
+
+            $.ajax({
+
+                url: "/plugin/"+pluginId+"/getAddressGroup/" ,
+                data: { plugin: pluginId, firewallIp: firewallIp, firewallName: firewallName, vdom: vdom },
+                dataType: 'json',
+                type:"POST",
+                headers: { "X-CSRFToken": getCookie("csrftoken") },
+                beforeSend: function(){
+                    $(".ajax-loader-360").show();
+                },
+                complete: function(){
+                    $(".ajax-loader-360").hide();
+                },
+                success:function(json){1
+
+                    if(json.length > 0){
+
+                        $.each(json, function (k, v) {
+                            $('.fortigatePluginFrontendActionForm select[name=addressGroup]').append($('<option>', {
+                                value: v,
+                                text : v
+                            }));
+                        })
+                        
+
+                    } else{
+                        toastr.error('Something went wrong. Please try again later.', 'Error', {
+                            positionClass: 'toast-bottom-right',
+                            progressBar: true,
+                        })
+                    }
+                }
+            });
+
+        }
+    }
+
+
+
+
+        
+    function blockIpInfortigatePlugin(e){
+        if (!confirm("Are you sure you want to block this IP?")) {
+            return false;
+        }
+
+        var actionType = 'block_ip';
+        // var val = $('.fortigatePluginFrontendActionForm select[name=ipToBlock]').val();
+        var ipInfo = $('.fortigatePluginFrontendActionForm select[name=ipToBlock]').val();
+        var ipSplitedData = ipInfo.split('___')
+        var val = ipSplitedData[0]
+        var ipType = ipSplitedData[1]
+        var firewallInfo = $('.fortigatePluginFrontendActionForm select[name=fgFirewall]').val();
+        var splitedData = firewallInfo.split('___')
+        var firewallIp = splitedData[1]
+        var firewallName = splitedData[0]
+        var vdom = $('.fortigatePluginFrontendActionForm select[name=vdom]').val()
+        var addressGroup = $('.fortigatePluginFrontendActionForm select[name=addressGroup]').val()
+
+        // console.log(anomalyData)
+        var anomalyId = anomalyData.id;
+        var anomalyTime = anomalyData.epochTime;
+
+        if(!$('#pluginActionViewForm').valid()) {
+            return false;
+        }
+
+        var anomalyFields = JSON.stringify([
+            {'field': ipType, 'type': 'main'}
+        ])
+
+        $.ajax({
+            // url: `/plugin/${pluginId}/${actionType}/` ,
+            url: `/plugin/action/${pluginId}/${actionType}/` ,
+            data: {actionType, val, firewallIp, pluginId, firewallName, vdom, addressGroup, anomalyId, anomalyTime, ipType, anomalyFields},
+            dataType: 'json',
+            type:"POST",
+            headers: { "X-CSRFToken": getCookie("csrftoken") },
+            beforeSend: function(){
+                $(".ajax-loader-360").show();
+            },
+            complete: function(){
+                $(".ajax-loader-360").hide();
+            },
+            success:function(res){
+                if(res.res) {
+                    if(res.res.status === 'success'){
+                        toastr.success('successfully blocked.', 'Success', {
+                            positionClass: 'toast-bottom-right',
+                            progressBar: true,
+                        })
+                    } else if (res.res.status === 'exists') {
+                        toastr.error(`IP trying to block already exists.`, 'Error', {
+                            positionClass: 'toast-bottom-right',
+                            progressBar: true,
+                        })
+                    }
+                    else {
+                        toastr.error(`Some error occured in blocking. ${res.res.message ? res.res.message : ''}`, 'Error', {
+                            positionClass: 'toast-bottom-right',
+                            progressBar: true,
+                        })
+                    }
+                } else{
+                    toastr.error(`Some error occured in blocking.`, 'Error', {
+                        positionClass: 'toast-bottom-right',
+                        progressBar: true,
+                    })
+                }
+            }
+        });
+    }
+
+
+
+
+</script> 

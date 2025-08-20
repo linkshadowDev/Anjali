@@ -1,0 +1,314 @@
+
+
+<style>
+#managementConsoleModal .modalContent .module .moduleContent {
+    min-height: 480px !important;
+}
+
+.customDataTable table{
+    background: #1f1d1d;
+    border: 1px solid #212121;
+    margin-bottom: 5px;
+    font-size: 11px;
+    color: #ffffff;
+    border-collapse: separate;
+    border-top: 0;
+}
+
+.customDataTable tr.odd {
+    background: #232323 !important;
+}
+
+.customDataTable tr.even {
+    background: #181717 !important;
+}
+
+.customDataTable td {
+    border-right: 1px solid #212121;
+    border-bottom: 1px solid #1f1d1e;
+}
+
+.customDataTable .badge {
+    background-color: #ab2430;
+    font-size: 10px;
+    display: inline;
+}
+</style>
+
+{% if oldSize == 0  %}
+<div class="row">
+    {% elif oldSize|add:newSize > 12 %}
+    <div class="row">
+
+        {% endif %}
+        {% load app_filters %}
+
+        <div class="col-md-{{newSize}}">
+            <div class="module">
+                <div class="moduleHeader">
+                    <span class="pull-left">
+                        {{widgetName}}
+                    </span>
+                    <span class="pull-right">
+                        <select name="timeFilter" class="filter timeFilter" id="{{uniqueId}}timeFilter" style="display: none;">
+                            <option value="24">Last 24 hours</option>
+                            <option value="72">Last 3 day</option>
+                            <option value="168">Last 7 day</option>
+                            <option value="720">Last 30 day</option>
+                            <option value="1440">Last 60 day</option>
+                        </select>
+
+                        {% if isAdmin %}
+                        <!-- <a href="#{{uniqueId}}" data-toggle="modal" data-dismiss="modal" class="open-anomaly-data">
+                            <i class="fa fa-cog" aria-hidden="true"></i></a> -->
+                        {% endif %}
+                        {% if widgetInfo %}
+                        <a class="pull-right widgetInformation" href="#" data-toggle="tooltip" data-placement="top"
+                            title="{{widgetInfo}}"><i
+                                class="fa fa-info-circle" aria-hidden="true"></i></a>
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="moduleContent" id="{{uniqueId}}Div">
+                    <div class="row">
+
+                        <div id="{{uniqueId}}dataTable" class="customDataTable" >
+                            <table class="table" width="100%">
+                            </table>
+                        </div>
+                       
+                        <input type="hidden" name="{{uniqueId}}Path" id="{{uniqueId}}Path" value="{{widgetPath}}">
+                    </div>
+                </div>
+                <div class="{{uniqueId}}ajax-spinner">
+                    <svg class="spinner" width="65px" height="65px" viewBox="0 0 66 66">
+                        <circle class="path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30">
+                        </circle>
+                    </svg>
+                </div>
+            </div>
+
+            <div id="{{uniqueId}}" class="modal fade" tabindex="-1" role="dialog" data-keyboard="false"
+                data-backdrop="static">
+                <div class="modal-dialog modal-md" role="document">
+                    <div class="modal-content">
+                        <div class="modalHeader"> {{widgetName}}
+                            <a href='#' class='pull-right modal-close' data-dismiss="modal">
+                                <i class="fa fa-times" aria-hidden="true"></i>
+                            </a>
+                            <span class="pull-right back-btn" style="margin-right: 5px;"></span>
+                        </div>
+
+                        <div class="modalContent">
+                            <div class="container-fluid">
+                                <div class="row no-gutter">
+                                    <div class="col-md-12">
+                                        <div class="module last">
+                                            <div class="moduleContent" style="padding: 15px;">
+                                                {% if isAdmin %}
+                                                <form class="form-horizontal" role="form"
+                                                    id="widget{{uniqueId}}Settings" method="POST">
+                                                    {% csrf_token %}
+                                                    <h3>Settings</h3>
+                                                    <div class="row">
+                                                        <div class="col-sm-6">
+                                                            <div class="form-group" style="margin: 20px 0 20px 10px;">
+                                                                <label for="{{uniqueId}}DefaultTime">Select Default
+                                                                    Interval</label>
+                                                                <select class="filter timeFilter"
+                                                                    name="{{uniqueId}}DefaultTime"
+                                                                    id="{{uniqueId}}DefaultTime"
+                                                                    placeholder="Default Interval">
+                                                                    <option value="24">Last 24 hours</option>
+                                                                    <option value="72">Last 3 day</option>
+                                                                    <option value="168">Last 7 day</option>
+                                                                    <option value="720">Last 30 day</option>
+                                                                    <option value="1440">Last 60 day</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group" style="margin-bottom: 10px;">
+                                                        <button type="submit" class="btn btn-md btn-submit "
+                                                            tabindex="-1" style="margin-top: 0;">
+                                                            Update</button>
+                                                    </div>
+                                                </form>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script type="text/javascript">
+            $(document).ready(function(){
+
+                Array.prototype.random = function () {
+                    return this[Math.floor((Math.random()*this.length))];
+                }
+
+                const maxGraphAxisLength = 10;
+                // var timeFilter = 1;
+                // var csrf = getCookie("csrftoken");
+
+                function displaySpinner(cond, uid) {
+                    if (cond) {
+                        // document.querySelector(`.${uid}ajax-spinner`).removeAttribute("hidden");
+                        $(`.${uid}ajax-spinner`).show()
+                    } else {
+                        // document.querySelector(`.${uid}ajax-spinner`).setAttribute("hidden", "");
+                        // document.querySelector(`.${uid}ajax-spinner`).style.display = 'none';
+                        $(`.${uid}ajax-spinner`).hide()
+
+                    }
+                }
+                
+                var timeFilter = 1;
+                var csrf = getCookie("csrftoken");
+
+                $('#widget{{uniqueId}}Settings').submit(function (event) {
+                    event.preventDefault();
+                    var defaultTime = $('#{{uniqueId}}DefaultTime').val();
+
+                    var path = $('#{{uniqueId}}Path').val().split('/');
+                    path = path[path.length - 2]
+
+                    var dataUrl = '/widget-settings/update-default-time/'
+                    var dataToSend = {
+                        "path": path,
+                        "time": defaultTime
+                    }
+                    // change to POST bcoz there may come many other data
+                    $.ajax({
+                        url: dataUrl,
+                        dataType: 'json',
+                        data: dataToSend,
+                        type: "POST",
+                        headers: { "X-CSRFToken": csrf },
+                        success: function (responseData) {
+                            data = JSON.parse(responseData)
+                            console.log(data)
+                            var path = $('#{{uniqueId}}Path').val().split('/');
+                            path = path[path.length - 2]
+                            processData(data.defaultTime, path)
+                            var options = $('#{{uniqueId}}timeFilter')
+                            options.val(data.defaultTime)
+                            $('#{{uniqueId}}').modal('toggle')
+                            // changeS360Url()
+                        },
+                        error: function (errorThrown) {
+                            console.log(errorThrown);
+                        }
+                    });
+                });
+
+                $('#{{uniqueId}}timeFilter').on('change', function () {
+                    timeFilter = $("#{{uniqueId}}timeFilter").val();
+                    var path = $('#{{uniqueId}}Path').val().split('/');
+                    path = path[path.length - 2]
+                    console.log(timeFilter);
+                    processData(timeFilter, path)
+                    // changeS360Url()
+                });
+
+                var path = $('#{{uniqueId}}Path').val().split('/');
+                path = path[path.length - 2]
+                // console.log({{uniqueId}}processData)
+                processData(timeFilter, path)
+
+                function getSettingsData(path){
+                    var dataUrl = '/widget-settings/get-settings-from-file/' + path + '/'
+                    $.ajax({
+                        url: dataUrl,
+                        type: "GET",
+                        headers: { "X-CSRFToken": csrf },
+                        success: function (responseData) {
+                            console.log(responseData)
+                            var options = $('#{{uniqueId}}timeFilter')
+                            options.val(responseData.time)
+                            var options = $('#{{uniqueId}}DefaultTime')
+                            options.val(responseData.time)
+                            processData(responseData.time, path)
+                        },
+                        error: function (errorThrown) {
+                            console.log(errorThrown);
+                        }
+                    });
+
+                }
+
+                
+
+                function processData(timeFilter, path){
+                    var csrf = getCookie("csrftoken");
+                    var dataUrl = '/widget-settings/' + path + '/' + timeFilter
+                    // console.log(path, dataUrl)
+                    // console.log("hello ssl")
+
+                    $.ajax({
+                        url: dataUrl,
+                        dataType: 'json',
+                        type: "GET",
+                        headers: { "X-CSRFToken": csrf },
+                        beforeSend: function () {
+                            displaySpinner(true, '{{uniqueId}}');
+                        },
+                        complete: function () {
+                            displaySpinner(false, '{{uniqueId}}');
+                        },
+                        success: function (responseData) {
+                            // console.log(responseData)
+                            displaySpinner(false, '{{uniqueId}}');
+                            changeValue(responseData)
+                        },
+                        error: function (errorThrown) {
+                            console.log(errorThrown);
+                        }
+                    });
+
+                    
+
+                    function changeValue(data) {
+                        dataBar = [];
+                        console.log(data)
+                        let processedDummyData = [];
+                        if(data){
+                            document.querySelector("#{{uniqueId}}dataTable table").innerHTML = ''
+
+                            $('#{{uniqueId}}dataTable table').DataTable({
+                                destroy: true,
+                                "data": data,
+                                columns: [
+                                    {title: "Agent"},
+                                    {title: "Agent type"},
+                                    {title: "Os Platform"},
+                                    {title: "Os Build"}
+                                    
+                                ],
+                                columnDefs: [
+                                    { width: 400, targets: 0 },
+                                    { width: 400, targets: 1 },
+                                    { width: 400, targets: 2 }
+                                ],
+                                // "bSort": false
+                                "order": [[ 1, "desc" ]]
+                            });
+                        }
+
+                    }
+
+                }
+            });
+            </script>
+        </div>
+
+
+
+
+        {% if oldSize|add:newSize == 12  %}
+    </div>
+    {% endif %}

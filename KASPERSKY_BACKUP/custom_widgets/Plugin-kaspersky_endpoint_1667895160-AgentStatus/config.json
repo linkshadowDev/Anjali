@@ -1,0 +1,11 @@
+{
+    "active": true,
+    "widgetName": "Kaspersky Status",
+    "widgetSize": 6,
+    "category": "Plugin",
+    "subcategory": null,
+    "chartType": "Table",
+    "information": "Kaspersky Status",
+    "config":{"isSum": 0, "isCount": 0, "type": "", "isOrdered": true},
+    "dimensional_fields":{"zAxis": [], "sumFieldName": "", "xAxis": ["Agent","DLP_status","Servers_status","Email_status","EDR_status"], "yAxis": []}
+}

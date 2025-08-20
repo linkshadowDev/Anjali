@@ -1,0 +1,11 @@
+{
+    "active": true,
+    "widgetName": "Kaspersky - DNS Details",
+    "widgetSize": 6,
+    "category": "Plugin",
+    "subcategory": null,
+    "chartType":"horizontal_bar",
+    "information": "Kaspersky - DNS Details",
+    "config":{"isSum": 0, "isCount": 1, "type": "", "isOrdered": true},
+    "dimensional_fields":{"zAxis": [], "sumFieldName": "", "xAxis": ["DNS Details"], "yAxis": []}
+}

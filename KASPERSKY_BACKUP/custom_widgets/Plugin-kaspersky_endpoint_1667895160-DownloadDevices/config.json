@@ -1,0 +1,9 @@
+{
+    "active": true,
+    "widgetName": "Kaspersky Device Details",
+    "widgetSize": 6,
+    "category": "Plugin",
+    "subcategory": null,
+    "chartType":"Data string",
+    "information": "Kaspersky Device Details"
+}

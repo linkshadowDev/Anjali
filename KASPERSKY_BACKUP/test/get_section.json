@@ -1,0 +1,399 @@
+
++--- (params)
++---EventFolder = (paramString) C:\ProgramData\KasperskyLab\adminkit\1103\kless-1103
++---EventStoragePath = (paramString) C:\ProgramData\KasperskyLab\adminkit\1103\klesf-1103
++---KLAG_WAIT_SCHED_FOR_START_EVENT = (paramBool) True
++---TaskStoragePath = (paramString) C:\ProgramData\KasperskyLab\adminkit\1103\SSP_TASKS-1103.dat
+
+/data/lsdev/python3_venv/lib/python3.6/site-packages/urllib3/connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host '172.16.88.36'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+InsecureRequestWarning,
+86
++--- (params)
++---ENABLE_INVENTORY_FLAG = (paramBool) True
++---KLEVP_NF_PRSS_MAXIMUM_SIZE = (paramInt) 2
++---KLNAGNLST_VAPM_ENABLE_FLAG = (paramBool) True
++---KLNAGNLST_WUS_ENABLE_FLAG = (paramBool) True
++---KLNAG_ALLOW_NETBIOS_NAME_SERVICE = (paramBool) True
++---KLNAG_AUTH_NAGENT_ID = (paramString) 3M77R^14%|1WMO^~|2g8nOufI^jeAwkG
++---KLNAG_COMPRESS_TRAFFIC = (paramBool) True
++---KLNAG_FOC_NODE = (paramBool) False
++---KLNAG_HWINV_ENABLED = (paramBool) True
++---KLNAG_NAGENT_PRIVATE_SS = (paramString) C:\ProgramData\KasperskyLab\adminkit\1103\condata.dat
++---KLNAG_PROXYHOST_LOCATION = (paramString)
++---KLNAG_PROXYHOST_LOGIN = (paramString)
++---KLNAG_PROXYHOST_PASSWORD = (paramString)
++---KLNAG_PROXYHOST_PASSWORD_PROTECTED = (paramBinary) b''
++---KLNAG_PROXYHOST_USE = (paramBool) False
++---KLNAG_PS_CLIENT_ENABLED = (paramBool) False
++---KLNAG_SERVER_INSTALLED = (paramBool) True
++---KLNAG_SP_OPEN_PORT_IN_WFW = (paramBool) True
++---KLNAG_SSL_CUSTOM_CERT = (paramString) C:\ProgramData\KasperskyLab\adminkit\1103\klserver.cer
++---KLNAG_USE_OFFLINE_UPDATES = (paramBool) True
++---NagentConnName = (paramString) 2d44db39-fc85-4d5e-b52a-e823ea07f143
++---Nagentports = (paramArray)
+|   +---0 = (paramInt) 15000
++---OpenUdpPort = (paramBool) True
++---SEND_BACKUP_LIST_FLAG = (paramBool) True
++---SEND_QB_LIST_FLAG = (paramBool) True
++---SEND_TIF_LIST_FLAG = (paramBool) True
++---ServerAddress = (paramString) localhost
++---ServerPingTimeout = (paramInt) 900000
++---ServerSslPorts = (paramArray)
+|   +---0 = (paramInt) 13000
++---Serverports = (paramArray)
+|   +---0 = (paramInt) 14000
++---UseSsl = (paramBool) True
+
+/data/lsdev/python3_venv/lib/python3.6/site-packages/urllib3/connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host '172.16.88.36'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+InsecureRequestWarning,
+FileTransfer
++--- (params)
++---ft_gateway_loc = (paramString)
++---ft_gateway_mode = (paramBool) False
++---ft_gateway_only_in_roaming = (paramBool) False
++---ft_gateway_port = (paramInt) 14000
++---ft_gateway_ssl_port = (paramInt) 13000
+
+/data/lsdev/python3_venv/lib/python3.6/site-packages/urllib3/connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host '172.16.88.36'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+InsecureRequestWarning,
+KLEVP_NF_SECTION
++--- (params)
++---KLPRSS_EVPNotifications = (paramParams)
+    +---ERR = (paramArray)
+    |   +---0 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_PATCH_INSTALL_ERROR
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   +---1 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_3P_PATCH_INSTALL_ERROR
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---2 = (paramParams)
+    |       +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |       +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_WUA_INSTALL_ERROR
+    |       +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |       +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |       +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |       +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |       +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |       +---KLEVP_ND_USE_SMS = (paramBool) False
+    |       +---KLEVP_ND_USE_SNMP = (paramBool) False
+    +---INF = (paramArray)
+    |   +---0 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_PATCH_INSTALLED_SUCCESSFULLY
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   +---1 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_PATCH_INSTALL_STARTING
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   +---2 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_INV_APP_UNINSTALLED
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---3 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_INV_APP_INSTALLED
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---4 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_INV_OBS_APP_INSTALLED
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---5 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_INV_OBS_APP_UNINSTALLED
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---6 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_INV_CMPTR_APP_INSTALLED
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---7 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_DEVICE_ARRIVAL
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---8 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_DEVICE_REMOVE
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---9 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_NAC_DEVICE_DISCOVERED
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---10 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_NAC_HOST_AUTHORIZED
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---11 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLUSRLOG_EV_FILE_READ
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---12 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLUSRLOG_EV_FILE_MODIFIED
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---13 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLUSRLOG_EV_PROCESS_LAUNCHED
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---14 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_3P_PATCH_INSTALLED_SUCCESSFULLY
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---15 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_3P_PATCH_INSTALL_STARTING
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---16 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLUSRLOG_EV_WDS_BEGIN
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---17 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLUSRLOG_EV_WDS_END
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---18 = (paramParams)
+    |   |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |   |   +---KLEVP_ND_EVETN_TYPE = (paramString) KSNPROXY_STARTED_CON_CHK_OK
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |   |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |   |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SMS = (paramBool) False
+    |   |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+    |   +---19 = (paramParams)
+    |       +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+    |       +---KLEVP_ND_EVETN_TYPE = (paramString) KSNPROXY_STOPPED
+    |       +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+    |       +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+    |       +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+    |       +---KLEVP_ND_USE_EMAIL = (paramBool) False
+    |       +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+    |       +---KLEVP_ND_USE_SMS = (paramBool) False
+    |       +---KLEVP_ND_USE_SNMP = (paramBool) False
+    +---WRN = (paramArray)
+        +---0 = (paramParams)
+        |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+        |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_PATCH_INSTALL_WARNING
+        |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+        |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+        |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+        |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+        |   +---KLEVP_ND_USE_NET_SEND = (paramBool) False
+        |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+        |   +---KLEVP_ND_USE_SMS = (paramBool) False
+        |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+        +---1 = (paramParams)
+        |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+        |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_3P_PATCH_INSTALL_WARNING
+        |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+        |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+        |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+        |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+        |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+        |   +---KLEVP_ND_USE_SMS = (paramBool) False
+        |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+        +---2 = (paramParams)
+        |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+        |   +---KLEVP_ND_EVETN_TYPE = (paramString) KLNAG_EV_3P_PATCH_INSTALL_SLIPPED
+        |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+        |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+        |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+        |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+        |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+        |   +---KLEVP_ND_USE_SMS = (paramBool) False
+        |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+        +---3 = (paramParams)
+        |   +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+        |   +---KLEVP_ND_EVETN_TYPE = (paramString) GNRL_EV_APP_INCIDENT_OCCURED
+        |   +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+        |   +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+        |   +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+        |   +---KLEVP_ND_USE_EMAIL = (paramBool) False
+        |   +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+        |   +---KLEVP_ND_USE_SMS = (paramBool) False
+        |   +---KLEVP_ND_USE_SNMP = (paramBool) False
+        +---4 = (paramParams)
+            +---KLEVP_ND_DAYS_TO_STORE_EVENT = (paramInt) 30
+            +---KLEVP_ND_EVETN_TYPE = (paramString) KSNPROXY_STARTED_CON_CHK_FAILED
+            +---KLEVP_ND_STORE_AT_CLIENT_LOG = (paramBool) False
+            +---KLEVP_ND_STORE_AT_CLIENT_PRES = (paramBool) False
+            +---KLEVP_ND_STORE_AT_SERVER_LOG = (paramBool) False
+            +---KLEVP_ND_USE_EMAIL = (paramBool) False
+            +---KLEVP_ND_USE_SCRIPT = (paramBool) False
+            +---KLEVP_ND_USE_SMS = (paramBool) False
+            +---KLEVP_ND_USE_SNMP = (paramBool) False
+
+/data/lsdev/python3_venv/lib/python3.6/site-packages/urllib3/connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host '172.16.88.36'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+InsecureRequestWarning,
+KLNAG_KLNLA_DATA
++--- (params)
++---KLNAG_NLA_ROAMING_IF_UNAVAIL = (paramBool) False
+
+/data/lsdev/python3_venv/lib/python3.6/site-packages/urllib3/connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host '172.16.88.36'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+InsecureRequestWarning,
+KLNAG_PTCH_SETTINGS_SECTION
++--- (params)
++---KLNAG_PTCH_ALLOW_APPLY_NONAPROVED_PATCHES = (paramBool) True
+
+/data/lsdev/python3_venv/lib/python3.6/site-packages/urllib3/connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host '172.16.88.36'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+InsecureRequestWarning,
+KLNAG_SAPH
++--- (params)
++---KLNAG_SAPH_ALLOW_HOST_POLICY_DATA = (paramBool) False
+
+/data/lsdev/python3_venv/lib/python3.6/site-packages/urllib3/connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host '172.16.88.36'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+InsecureRequestWarning,
+KLNAG_SECTION_NETSCAN
++--- (params)
++---KLSRV_AD_SCAN_ENABLED = (paramBool) False
++---KLSRV_NET_SCAN_ENABLED = (paramBool) False
++---KLSRV_SP_DPNS_ENABLE = (paramBool) False
+
+/data/lsdev/python3_venv/lib/python3.6/site-packages/urllib3/connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host '172.16.88.36'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+InsecureRequestWarning,
+KLNAG_SECTION_SERVERDATA
++--- (params)
++---KLNAG_DEVICE_TOKEN = (paramString) eyJuSG9zdElkIjoxLCJuRXhwVGltZSI6MTY3MjExNDMxMX0=.jpC9Uv+9W0lGJxnMXJtZtjzX1bF/EkF98hvs0+VdQ2/yhs4X6XnPtej3EDEZSbddFnF2ncFDB1PVysp4P7Ik/3y/V+YgiLm6KrwCH2YZtGn3esswwMUlsUqku0BATFoLefqORbFgVEKGksTvub+vyCmG9NYCSuCgR6mSm0tm3Fou09GZP83+U1OPDbVT7aFgfY/YPhC1lQ3r28/BqTrSQJbJ/ZVF7u4hx71q7sdlUMg7q1Rz1RAGWYfSJBZ6IFgIObTziGH/HWTlPur91y7ONuXRIEBzOUrR1GWSy3xHYAYOAk5j7IZ2qSmyNyRYpwuG2WhMdGHXbD15zjuY+k04og==
++---KLNAG_HOSTID = (paramString) be7f4584-5f70-4966-8eb2-4bb509a276c6
++---KLNAG_LONGID = (paramLong) 1
++---KLNAG_PING_HST_IDS_SRV = (paramArray)
+|   +---0 = (paramString) VMware-56 4d 34 76 ac aa 3f 13-eb de 61 17 ee 8b 59 40
++---KLNAG_PING_NAME_SRV = (paramString) WIN-17LL3DQQCVK
++---KLNAG_SSL_SERVER_CERT = (paramBinary) b'-----BEGIN CERTIFICATE-----\nMIIECzCCAvOgAwIBAgIUEkSlai7k+48WlcZrfeLMBkYbHGYwDQYJKoZIhvcNAQEL\nBQAwKzEpMCcGA1UEAwwgd2luLTE3bGwzZHFxY3ZrLmxpbmtzaGFkb3cubG9jYWww\nHhcNMjIwOTI3MDk1MjA5WhcNMjMxMDI5MDk1MjA5WjArMSkwJwYDVQQDDCB3aW4t\nMTdsbDNkcXFjdmsubGlua3NoYWRvdy5sb2NhbDCCASIwDQYJKoZIhvcNAQEBBQAD\nggEPADCCAQoCggEBAMr9/XHgJsd5BnlUWATYhbe7AikcMst9QkuFpnLrvYh/L+8P\nuz/B6tGQNGg6MZMZwukM5daP92JjAfeA9x+9yvszsKoWYp8XbLopPYmIlAhhbo+v\nXloiBCjFx3qx0WoXrlvggkhp69pPFY/Kts31lmyhh4xTEtv8+2uX7IuOR+4NpV8T\nX8s3Rhz4qG3UpSxp/fA4CLtwjP1AoT99So/NV94x5cF8cqoxFKv3UflH3oihF0no\n40j6feRaTPXeLnlkpc6QtnhFeXpq1VztDA46P3J/evPq25lru5DjY+uXpD4MD6rj\nGEiECHnKw+3LhTQkKWlEKksMqXuwY4GIIWGR0z0CAwEAAaOCASUwggEhMCsGA1Ud\nEgQkMCKCIHdpbi0xN2xsM2RxcWN2ay5saW5rc2hhZG93LmxvY2FsMCsGA1UdEQQk\nMCKCIHdpbi0xN2xsM2RxcWN2ay5saW5rc2hhZG93LmxvY2FsMAsGA1UdDwQEAwIB\npjAdBgNVHQ4EFgQUIJyn1qGbV4mzHcN206XBh6Rkl4kwZgYDVR0jBF8wXYAUTo6/\neZBRQF4BmrLjvvLSKqpmwkqhL6QtMCsxKTAnBgNVBAMMIHdpbi0xN2xsM2RxcWN2\nay5saW5rc2hhZG93LmxvY2FsghRMp6iCS1Msc6dJ1WhtbfDhdmMATjASBgNVHRMB\nAf8ECDAGAQH/AgEAMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjANBgkq\nhkiG9w0BAQsFAAOCAQEAl20OBfE2XLSgVqWb3Hi0+TZGdR3ag4RwK/rwMv10CZck\nvPPOY4T7FU+NT8FwCAJ8RMD0a+5iK3nXAcLa/1AkU30Tpw1nqFVjHf/CpbAMPocx\nGYuxnXkhFlUBcu7yYIKR5cqmoELPy1PmCGvD0hjbw5k2ARTPByqv7OZvSbcCb0+1\nBNwUnYgF2ncwCXSXHHZHcofMpiD8r7HK/mio9JdjK/2+PwKUzvbjx4AxgEnUqp5p\njzwSvlqXkfNxx9TAY9K9oyd0rg2TZwerFM+QP6ubzs7zGMnl3QQI62db8bArSuIU\nWxCLYStbAohf4HIYrj+x3ztnTka8LIHvxdtczyDi3A==\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIDoTCCAomgAwIBAgIUTKeogktTLHOnSdVobW3w4XZjAE4wDQYJKoZIhvcNAQEL\nBQAwKzEpMCcGA1UEAwwgd2luLTE3bGwzZHFxY3ZrLmxpbmtzaGFkb3cubG9jYWww\nHhcNMjIwOTI3MDk1MjA4WhcNMjMxMDI5MDk1MjA4WjArMSkwJwYDVQQDDCB3aW4t\nMTdsbDNkcXFjdmsubGlua3NoYWRvdy5sb2NhbDCCASIwDQYJKoZIhvcNAQEBBQAD\nggEPADCCAQoCggEBAMv5M0zrqpZgZNgXLjI6wEdzvKh7qOcjrXqZAWUrtnvIRxsD\ncTjaTfjo1JJm0yqizhw3P6oso/Nw/Zpj/3n+HuhBUo6YCKHNaEOBQifvNKj0r7Pp\nwHL3Y4lyjPtwcuEhRiK4K5XELE/44ctit4GTz+6k91kmKP/zzej/R7mC7MZLB+I4\nUlq6q3e8ZB6muy2cP8zwYycjExhO+/MrhK6J9VSK6aNZxa2BosEdk5EPdtu1i6jr\n87yyF3/tBvFZPXKN1/XThmbyeUO2sUeKYewhxDNPNCGcG1DA8F6Wg9DFIxd+IpKX\n2BYHwaAtFpyCram1vx0i61Ns1HapvAMT+tyTEwkCAwEAAaOBvDCBuTArBgNVHRIE\nJDAigiB3aW4tMTdsbDNkcXFjdmsubGlua3NoYWRvdy5sb2NhbDArBgNVHREEJDAi\ngiB3aW4tMTdsbDNkcXFjdmsubGlua3NoYWRvdy5sb2NhbDALBgNVHQ8EBAMCAaYw\nHQYDVR0OBBYEFE6Ov3mQUUBeAZqy477y0iqqZsJKMBIGA1UdEwEB/wQIMAYBAf8C\nAQEwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA0GCSqGSIb3DQEBCwUA\nA4IBAQAYtaTOBQdh1t0asntVe68DkTqICvBMJGv/DtCiBciDtRDlEEwDX2HPxGef\nYWq/reM5P9ChLtvRhM46NqwqHxMU8nBz/VZDpm+eQ5RRbfkCKhaaAfVsA1a54bid\nw9rXRuKT1b2mwaGmzUUWCaqBSMZvFTYJzJWkAWoZ/bABcmUdaB9+dECEZwK5XY5J\nWTy1WCYxnfcB5MsfgP3VF5qCz45HY70AkIASGASy3FCcOQ1q33/Re+WhT0JCEi3D\nnJBFEBUiIRyhArEh3MDCz7EKe/pBhMAtDEZ2ohYAKnJO6o9pRYXMvf45AV/KwVVO\nmuXD5LSooUKZR7XC3JeLEzyHjfpe\n-----END CERTIFICATE-----\n'
++---KLNAG_VSRVID = (paramString)
++---ServerUdpPackets = (paramInt) 5
++---ServerUdpPort = (paramInt) 13000
+
+/data/lsdev/python3_venv/lib/python3.6/site-packages/urllib3/connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host '172.16.88.36'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+InsecureRequestWarning,
+KLNAG_SVCPRT
++--- (params)
++---KLNAG_SVCPRT_PROTECT_NAGENT_SVC = (paramBool) False
+
+/data/lsdev/python3_venv/lib/python3.6/site-packages/urllib3/connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host '172.16.88.36'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+InsecureRequestWarning,
+KSNPROXY_SETTINGS
++--- (params)
++---KSNPROXY_ENABLE = (paramBool) False
++---KSNPROXY_HTTPS_PORT = (paramInt) 17111
++---KSNPROXY_TCP_PORT = (paramInt) 13111
++---KSNPROXY_UDP_PORT = (paramInt) 15111
++---KSNPROXY_USE_MASTER_KSNPROXY_AS_KSN = (paramBool) True

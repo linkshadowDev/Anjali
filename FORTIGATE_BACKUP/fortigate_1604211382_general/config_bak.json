@@ -1,0 +1,41 @@
+{
+    "version": "1.5",
+    "pluginName": "NG Firewall - FortiGate Blocklist ",
+    "cronFrequency": 60,
+    "description2": "NG Firewall - FortiGate Blocklist",
+    "description1": "FortiGate plugin is used for integrating with FortiGate Firewalls for blocking IP address as response action",
+    "type": "general",
+    "id": "fortigate_1604211382",
+    "categories": {
+        "logsaving": [
+            {
+                "timeColumn": "timeepoch",
+                "tableName": "fortigate_detection_logs",
+                "cronFrequency": "60",
+                "path": "/data/datastore/sqlite3/plugins/fortigate_1604211382/fortigate_detection_logs",
+                "type": "parquet"
+            }
+        ],
+        "syslogSaving": {
+            "name": "test",
+            "details": [
+                {
+                    "testKey": "value"
+                }
+            ]
+        },
+        "actions": [
+            {
+                "name": "Block IP",
+                "type": "block_ip",
+                "input": "ip",
+                "status": 1,
+                "template": "actions.html",
+                "action_id": "1"
+            }
+        ]
+    },
+    "tags" : ["Action","Block IP","Firewall","Enforce"],
+    "additional_info":{"Product Version":""},
+    "ls_version":{"minimum":"4.5.1"}
+}

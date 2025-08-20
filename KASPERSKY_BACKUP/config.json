@@ -1,0 +1,653 @@
+{
+    "author": "Anjali",
+    "tags": [
+        "Endpoint"
+    ],
+    "type": "general",
+    "licenseLS": 0,
+    "pluginName": "Endpoint - Kaspersky",
+    "cronFrequency": 60,
+    "description2": "Kaspersky",
+    "productType": "Endpoint",
+    "version": 1.0,
+    "description1": "Kaspersky Endpoint",
+    "ls_version": {
+        "minimum": "4.6.4"
+    },
+    "id": "kaspersky_endpoint_1667895160",
+    "python_version": "3",
+    
+    "logMapping": {
+        "seen": {
+            "event_name":"event_name",
+            "host_id" :"host_id",
+            "event_description": "event_description",
+            "registered_time": "registered_time",
+            "published_time": "published_time",
+            "event_type": "event_type",
+            "source_mac": "source_mac",
+            "event_id": "event_id",
+            "object_type": "object_type",
+            "Component": "Component",
+            "raw_message": "raw_message",
+            "event_type_display_name": "event_type_display_name",
+            "group_name": "group_name",
+            "Reason": "Reason",
+            "host_name": "host_name",
+            "task_name": "task_name",
+            "event_severity": "event_severity",
+            "User": "User",
+            "timeepoch": "timeepoch",
+            "result_description": "result_description",
+            "MD5":"MD5",
+            "Application_type":"Application_type",
+            "Path_to_object":"Path_to_object",
+            "Object_name":"Object_name",
+            "Database_release_date":"Database_release_date",
+            "Threat_level":"Threat_level",
+            "Name":"name",
+            "Application_path":"Application_path",
+            "Process_ID":"Process_ID",
+            "Precision":"Precision",
+            "Type" :"Type",
+            "Object":"Object",
+            "SHA256":"SHA256",
+            "Event_des_type":"event_des_type"
+        },
+       
+        "logs": {
+            "kaspersky_detection_logs": {
+                "isMainLogS360": 1,
+                "title": "Kaspersky Detection Logs",
+                "fields": [
+                    {
+                        "field": "host_id",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "event_name",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "source_ip",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "MD5",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Application_type",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Path_to_object",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Object_name",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Database_release_date",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Error",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Threat_level",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Application_path",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Process_ID",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Precision",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Type",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Object",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "SHA256",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    
+                    {
+                        "field": "Event_des_type",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "event_description",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "event_id",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "published_time",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "event_type",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Name",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "event_severity",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "object_type",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Component",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "raw_message",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "group_name",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    
+                    {
+                        "field": "source_mac",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "Reason",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "host_name",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "task_name",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                   
+                    {
+                        "field": "timeepoch",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "event_type_display_name",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "registered_time",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "result_description",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "User",
+                        "type": "string",
+                        "searchable": 1
+                    }
+                ],
+                "s360Realtime": 0,
+                "type": "parquet",
+                "data": [
+                    
+                    {
+                        "field": "host_id",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "event_name",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "source_mac",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "source_ip",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "MD5",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Application_type",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Path_to_object",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Object_name",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Database_release_date",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Error",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Threat_level",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Application_path",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Process_ID",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Precision",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Type",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Object",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "SHA256",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    
+                    {
+                        "field": "Event_des_type",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "event_description",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "event_id",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "published_time",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "event_type",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Name",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "event_severity",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "object_type",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Component",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "raw_message",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "group_name",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "Reason",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "host_name",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "task_name",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                   
+                    {
+                        "field": "timeepoch",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "event_type_display_name",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "registered_time",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "result_description",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "User",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    }
+                
+                ]
+            }
+        },
+        
+        "standard": {
+           
+            "host_id": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Host id"
+            },
+            
+            "MD5": {
+                "category": "string",
+                "type": "string",
+                "display_name": "MD5"
+            },
+            "Application_type": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Application type"
+            },
+            "Path_to_object": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Path to object"
+            },
+            "Object_name": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Object name"
+            },
+            "Database_release_date": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Database release date"
+            },
+            "Error": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Error"
+            },
+            "Threat_level": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Threat level"
+            },
+            "Application_path": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Application path"
+            },
+            "Process_ID": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Process ID"
+            },
+            "Precision": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Precision"
+            },
+            "Type": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Type"
+            },
+            "Object": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Object"
+            },
+            "SHA256": {
+                "category": "string",
+                "type": "string",
+                "display_name": "SHA256"
+            },
+            
+            "event_description": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Event description"
+            },
+            "event_id": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Event id"
+            },
+            "published_time": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Published time"
+            },
+            "event_severity": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Event severity"
+            },
+            "object_type": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Object type"
+            },
+            "Component": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Component"
+            },
+            "group_name": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Group name"
+            },
+            "Reason": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Reason"
+            },
+            "task_name": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Task name"
+            },
+            "timeepoch": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Time epoch"
+            },
+            "event_type_display_name": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Event type display name"
+            },
+            "registered_time": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Registered time"
+            },
+            "result_description": {
+                "category": "string",
+                "type": "string",
+                "display_name": "Result description"
+            },
+            "User": {
+                "category": "string",
+                "type": "string",
+                "display_name": "User"
+            }             
+            
+        }
+    },
+    "categories": {
+        "logsaving": [
+            {
+                "timeColumn": "timeepoch",
+                "tableName": "kaspersky_detection_logs",
+                "cronFrequency": "60",
+                "path": "/data/datastore/sqlite3/plugins/kaspersky_endpoint_1667895160/kaspersky_detection_logs",
+                "type": "parquet"
+            }
+        ],
+        "custom_dashboards": [{
+            "dashboard_url": "kasperkyendpointdashboard",
+            "dashboard_name": "Kaspersky Endpoint Dashboard"
+        }
+       
+        ],
+        "custom_widgets": [
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-AgentCpuArchitecture"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-AgentDetails"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-AgentOsBuild"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-AgentOsDetails"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-DownloadDevices"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-OsKernel"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-OsPlatform"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-DeviceCount"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-AgentVirusCount"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-AgentGroupDetails"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-AgentStatus"},
+            {"widget_dir": "Plugin-kaspersky_endpoint_1667895160-DnsName"}
+          
+        ],
+        "frontend" : [
+            {
+                
+                "entity_inspector" : [
+                    {
+                        "status" : 1,
+                        "display" : "main_tab",
+                        "template" : "alerts.html",
+                        "data_function" : "get_sqlite_data",
+                        "displayField" : []
+                    }
+                ],
+                "blockcount": [
+                    {
+                        "status": 1,
+                        "data_function": "get_blockcount_data",
+                        "block_type": "all"
+                    }
+                ],
+                "external_asset_list": [
+                    {
+                        "status": 1,
+                        "data_function": "get_asset_list"
+                    }
+                ],
+                "external_entity_inspector": [
+                    {
+                        "status": 1,
+                        "display": "main_tab",
+                        "template": "alerts.html",
+                        "data_function": "get_sqlite_data",
+                        "displayField": []
+                    }
+                ]
+            }
+        ]
+    }
+}

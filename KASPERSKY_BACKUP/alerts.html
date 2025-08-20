@@ -1,0 +1,255 @@
+<style>
+    .entityPluginDataTable>tbody>tr>td, .entityPluginDataTable>tbody>tr>th, .entityPluginDataTable>tfoot>tr>td, .entityPluginDataTable>tfoot>tr>th, .entityPluginDataTable>thead>tr>td, .entityPluginDataTable>thead>tr>th {
+            border-top: 0.5px solid #383232;
+        }
+    </style>
+<div class="row no-gutter">
+    <div class="col-md-12">
+        <div class="module last">
+            <div class="moduleHeader" data-pluginid="__pluginId__">
+                <span class="pull-left">
+                    <!-- __pluginName__ --> Summary
+                </span>
+            </div>
+            <div class="moduleContent">
+                <table id="__pluginId__summary_table" class="table entityPluginDataTable" style="border: 1px solid #383232;">
+                    <thead>
+                        <tr>
+                            <th>Attribute</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 __pluginId__alerts_module">
+        <div class="module last">
+            <div class="moduleHeader" data-pluginid="__pluginId__">
+                <span class="pull-left">
+                     Alerts
+                </span>
+            </div>
+            <div class="moduleContent">
+                <table id="__pluginId__alert_table" class="table entityDeatilsDataTable">
+                    <thead>
+                        <tr>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="__pluginId__info_modal" title="Additional details" style="display: none;overflow: hidden;">
+    <div class="row">
+        <div class="col-md-12" style="max-height: 500px;overflow-y: auto;">
+            <table class="table entityDeatilsDataTable ">
+                <thead>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody class="ajaxData">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        var pluginId = "__pluginId__"
+        var template = "alerts.html"
+        var mac = "__mac__"
+        var ip = "__ip__"
+        var alertsModule = "__pluginId__alerts_module"
+
+        var pluginDataFunction = "__pluginDataFunction__"
+        var timeFilter = "__timeFilter__"
+        var table1 = '__pluginId__summary_table'
+        var table2 = '__pluginId__alert_table'
+        
+
+        
+        console.log(template,mac,pluginDataFunction, ip)
+        init();
+        function init() {
+            console.log("PLugin init")
+            // $("#"+table1).DataTable().clear();
+            // $("#"+table1).DataTable().destroy();
+            $("#"+table1 +" tbody").html("")
+            
+            $("#"+table2).DataTable().clear();
+            $("#"+table2).DataTable().destroy();
+            $("#"+table2).html("")
+
+            console.log("PLugin init")
+
+            $.ajax({
+                type: "POST",
+                url: '/getPluginFrontendData/',
+                headers: { "X-CSRFToken": getCookie("csrftoken") },
+                data: {plugin: pluginId, template: template, mac: mac, ip:ip, data_function: pluginDataFunction, time_filter: timeFilter},
+                success : function(json){
+                    console.log(json,(json.alerts.data.length > 0),(json.summary.data.length > 0),"=================================================================json")
+                    
+                    if((json.alerts.data.length > 0) || (json.summary.data.length > 0)){
+                        
+                        // var summaryHtml = jsonToTable(json.summary.data, json.summary.displayFields, "table");
+                        // $("#"+table1).html(summaryHtml);
+                        
+                        // if(summaryHtml) {
+                        //     $("#"+table1).DataTable({
+                        //         destroy: true,
+                        //         //"scrollX": true
+                        //     });
+                        // }
+                        
+                        if(json.alerts.data.length == 0) {
+                            $('.'+alertsModule).hide()
+                        } else {
+                            $('.'+alertsModule).show()
+                        }
+
+
+                        var summaryHtml = ''
+                        $.each(json.summary.data, function (index, val) {
+                            $.each(val,function(key,value){
+                                console.log(key, value)
+                                summaryHtml += '<tr><td width="30%" style="font-weight:600;">'+key+'</td><td style="background: #1f1f1f;">'+value+'</td></tr>';
+                            })
+                            
+                        })
+                        console.log(summaryHtml)
+                        // $("#"+table1+" tbody").html(summaryHtml);
+                        $("#"+table1 +" tbody").html(summaryHtml);
+
+
+                        var alertHtml = jsonToTable(json.alerts.data, json.alerts.displayFields, "table");
+                        $("#"+table2).html(alertHtml);
+                        
+                        if(alertHtml) {
+                            $("#"+table2).DataTable({
+                                destroy: true,
+                                //"scrollX": true
+                            });
+                        }   
+
+                    }else {
+                        $('.entity-plugin-tab-'+pluginId).hide();
+                        $('#entity-plugin-tab-'+pluginId).hide();
+                    }
+
+                                               
+                }
+            });
+        }
+
+        $('#'+pluginId+'info_modal').dialog({
+            autoOpen: false,
+            resizable: false,
+            width: 'auto',
+            height: 500,
+            dialogClass: pluginId+'InfoModal',
+            //modal: true,
+            open: function (event, ui) {
+                $('.'+pluginId+'InfoModal.ui-dialog').css('z-index',2010);
+            },
+        });
+
+        $("#"+table2).on("click", ".viewPluginRowData", function(e) {
+            e.preventDefault();
+            // console.log("keri")
+
+            var base64EncodedData = $(this).attr('data-encoded')
+            
+            console.log(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
+            console.log(base64EncodedData)
+            // var base64DecodedData = atob(base64EncodedData)
+            base64DecodedData = base64EncodedData.replace(/'/g, '"')
+            // var base64 = base64DecodedData.replace(/"/g, "'")
+            // base64DecodedData = base64EncodedData.replace("'", '"')
+            // console.log(base64)
+            // base = base64DecodedData.replace(/\"/g,"'")
+            var jsonData = JSON.parse(base64DecodedData)
+            // var jsonData = JSON.parse(base)
+            console.log(typeof jsonData)
+            var table = ''
+            $.each(jsonData, function (key, val) {
+                table += '<tr><td>'+key+'</td><td style="width: 100%;word-break: break-all;">'+val+'</td></tr>';
+            })
+            $('#'+pluginId+'info_modal table tbody').html(table)
+            $('#'+pluginId+'info_modal').dialog("open");
+        });
+
+              
+     
+        function jsonToTable(json, displayFields, classes) {
+            console.log(json)
+            var headerRow = "";
+            var bodyRows = "";
+            if (json.length > 0) {
+
+                if(displayFields.length > 0) {
+                    var cols = displayFields;
+                } else {
+                    var cols = Object.keys(json[0]);
+                }
+                // cols.sort();
+                var colsToExclude = [];
+
+                
+
+                classes = classes || "";
+                function capitalizeFirstLetter(string) {
+                    return string.charAt(0).toUpperCase() + string.slice(1);
+                }
+
+                cols.map(function (col) {
+                    if (jQuery.inArray(col, colsToExclude) == -1) {
+                        headerRow += "<th>" + capitalizeFirstLetter(col) + "</th>";
+                    }
+                });
+
+                if(displayFields.length > 0) {
+                    headerRow += "<th></th>";
+                }
+
+                json.map(function (row) {
+                    bodyRows += "<tr>";
+                    cols.map(function (colName) {
+                        if (jQuery.inArray(colName, colsToExclude) == -1) {
+                            bodyRows += '<td>' + row[colName] + "</td>";
+                        }
+                    });
+                    if(displayFields.length > 0) {
+                        
+                        base64EncodedData = JSON.stringify(row)
+                        test = base64EncodedData.replace(/"/g, "'")
+                        bodyRows += '<td><a href="#" data-encoded="'+test+'" class="viewPluginRowData"><i class="fa fa-search" aria-hidden="true"></i></td>';
+                    }
+                    bodyRows += "</tr>";
+                });
+            }
+
+            if(headerRow) {
+                return '<thead><tr>' + headerRow + "</tr></thead><tbody>" + bodyRows + "</tbody>";
+            } else {
+                return ""
+            }
+        }
+
+
+
+
+    });
+</script> 

@@ -1,0 +1,49 @@
+[	{"1.0": {
+		"changelog": [
+			{"description":"Initial Version","display_flag":"1"},
+			{"description":"Initial Version","display_flag":"0"}
+		],
+		"changelog_type": "list",
+		"last_modified_time": "1615449301"
+	}},
+	{"1.1": {
+		"changelog": [
+			{"description":"Updated the plugin features","display_flag":"1"},
+			{"description":"plugin renamed","display_flag":"0"}
+		],
+		"changelog_type": "list",
+		"last_modified_time": "1616310863"
+	}},
+	{"1.2": {
+		"changelog": [
+			{"description":"Updated the pluginstore settings configuration.","display_flag":"1"},
+			{"description":"Added 2 new files named logo.json,changelog.json and updated the config.json with a new key tags","display_flag":"0"}
+		],
+		"changelog_type": "list",
+		"last_modified_time": "1627539118"
+	}},
+	{"1.3": {
+		"changelog": [
+			{"description":"Plugin Optimization.","display_flag":"1"},
+			{"description":"Added help document in the plugin.","display_flag":"0"}
+		],
+		"changelog_type": "list",
+		"last_modified_time": "1627539118"
+	}},
+	{"1.4": {
+		"changelog": [
+			{"description":"Some Bug Fixing","display_flag":"1"},
+			{"description":"tag name update in config","display_flag":"0"}
+		],
+		"changelog_type": "list",
+		"last_modified_time": "1633420056"
+	}},
+	{"1.5": {
+		"changelog": [
+			{"description":"Plugin Optimization","display_flag":"1"},
+			{"description":"Var declaration update on action.html and updated testconnection in main.py","display_flag":"0"}
+		],
+		"changelog_type": "list",
+		"last_modified_time": "1671447531"
+	}}
+]

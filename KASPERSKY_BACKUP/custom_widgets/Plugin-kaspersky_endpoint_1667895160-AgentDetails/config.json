@@ -1,0 +1,11 @@
+{
+    "active": true,
+    "widgetName": "KasperskyAgent Details",
+    "widgetSize": 6,
+    "category": "Plugin",
+    "subcategory": null,
+    "chartType": "Table",
+    "information": "KasperskyAgent Details",
+    "config":{"isSum": 0, "isCount": 0, "type": "", "isOrdered": true},
+    "dimensional_fields":{"zAxis": [], "sumFieldName": "", "xAxis": ["Agent","Associated person ","Ip", "NotSeenSince"], "yAxis": []}
+}

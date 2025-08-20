@@ -1,0 +1,11 @@
+{
+    "active": true,
+    "widgetName": "Kaspersky - OS",
+    "widgetSize": 6,
+    "category": "Plugin",
+    "subcategory": null,
+    "chartType":"horizontal_bar",
+    "information": "Kaspersky - OS",
+    "config":{"isSum": 0, "isCount": 1, "type": "", "isOrdered": true},
+    "dimensional_fields":{"zAxis": [], "sumFieldName": "", "xAxis": ["OS Name"], "yAxis": []}
+}

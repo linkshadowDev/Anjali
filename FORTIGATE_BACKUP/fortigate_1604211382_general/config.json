@@ -1,0 +1,614 @@
+{
+    "author": "Anjali",
+    "tags" : ["Action","Block IP","Firewall","Enforce"],
+    "version": "1.5",
+    "pluginName": "NG Firewall - FortiGate Blocklist ",
+    "cronFrequency": 60,
+    "description2": "NG Firewall - FortiGate Blocklist",
+    "description1": "FortiGate plugin is used for integrating with FortiGate Firewalls for blocking IP address as response action",
+    "type": "general",
+    "id": "fortigate_1604211382",
+    "additional_info":{"Product Version":""},
+    "ls_version":{"minimum":"4.5.1"},
+    "logMapping": {
+        "seen": {
+            "cookies": "cookies",
+            "vd": "vd",
+            "rcvdbyte": "rcvdbyte",
+            "locip": "locip",
+            "duration": "duration",
+            "sentbyte": "sentbyte",
+            "xauthuser": "xauthuser",
+            "advpnsc": "advpnsc",
+            "logid": "logid",
+            "tz": "tz",
+            "xauthgroup": "xauthgroup",
+            "locport": "locport",
+            "logdesc": "logdesc",
+            "msg": "msg",
+            "event_date": "event_date",
+            "source_mac": "source_mac",
+            "type": "type",
+            "useralt": "useralt",
+            "metadata": "metadata",
+            "eventtime": "eventtime",
+            "tunneltype": "tunneltype",
+            "tunnelid": "tunnelid",
+            "raw_message": "raw_message",
+            "source_port": "source_port",
+            "tunnelip": "tunnelip",
+            "user": "user",
+            "group": "group",
+            "outintf": "outintf",
+            "level": "level",
+            "nextstat": "nextstat",
+            "source_ip": "source_ip",
+            "assignip": "assignip",
+            "subtype": "subtype",
+            "time": "time",
+            "action": "action",
+            "vpntunnel": "vpntunnel",
+            "timeepoch": "timeepoch"
+        },
+        "logs": {
+            "fortigate_detection_logs": {
+                "isMainLogS360": 1,
+                "title": "Fortigate Detection Logs",
+                "fields": [
+                    {
+                        "field": "cookies",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "logid",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "vd",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "rcvdbyte",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "locport",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "time",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "eventtime",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "group",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "locip",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "tunneltype",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "user",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "duration",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "sentbyte",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "xauthuser",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "outintf",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "action",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "msg",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "assignip",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "tz",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "tunnelip",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "xauthgroup",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "tunnelid",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "level",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "source_ip",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "timeepoch",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "advpnsc",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "subtype",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "raw_message",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "logdesc",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "nextstat",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "source_port",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "event_date",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "metadata",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "type",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "useralt",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "vpntunnel",
+                        "type": "string",
+                        "searchable": 1
+                    },
+                    {
+                        "field": "source_mac",
+                        "type": "string",
+                        "searchable": 1
+                    }
+                ],
+                "s360Realtime": 0,
+                "type": "parquet",
+                "data": [
+                    {
+                        "field": "cookies",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "logid",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "vd",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "rcvdbyte",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "locport",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "time",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "eventtime",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "group",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "locip",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "tunneltype",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "user",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "duration",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "sentbyte",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "xauthuser",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "outintf",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "action",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "msg",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "assignip",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "tz",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "tunnelip",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "xauthgroup",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "tunnelid",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "level",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "source_ip",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "timeepoch",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "advpnsc",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "subtype",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "raw_message",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "logdesc",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "nextstat",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "source_port",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "event_date",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "metadata",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "type",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "useralt",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "vpntunnel",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    },
+                    {
+                        "field": "source_mac",
+                        "type": "string",
+                        "for_rule_builder": 0
+                    }
+                ]
+            }
+        },
+        "standard": {
+            "cookies": {
+                "category": "string",
+                "type": "string",
+                "display_name": "cookies"
+            },
+            "vd": {
+                "category": "string",
+                "type": "string",
+                "display_name": "vd"
+            },
+            "rcvdbyte": {
+                "category": "string",
+                "type": "string",
+                "display_name": "rcvdbyte"
+            },
+            "locip": {
+                "category": "string",
+                "type": "string",
+                "display_name": "locip"
+            },
+            "sentbyte": {
+                "category": "string",
+                "type": "string",
+                "display_name": "sentbyte"
+            },
+            "xauthuser": {
+                "category": "string",
+                "type": "string",
+                "display_name": "xauthuser"
+            },
+            "advpnsc": {
+                "category": "string",
+                "type": "string",
+                "display_name": "advpnsc"
+            },
+            "logid": {
+                "category": "string",
+                "type": "string",
+                "display_name": "logid"
+            },
+            "tz": {
+                "category": "string",
+                "type": "string",
+                "display_name": "tz"
+            },
+            "xauthgroup": {
+                "category": "string",
+                "type": "string",
+                "display_name": "xauthgroup"
+            },
+            "locport": {
+                "category": "string",
+                "type": "string",
+                "display_name": "locport"
+            },
+            "logdesc": {
+                "category": "string",
+                "type": "string",
+                "display_name": "logdesc"
+            },
+            "msg": {
+                "category": "string",
+                "type": "string",
+                "display_name": "msg"
+            },
+            "event_date": {
+                "category": "string",
+                "type": "string",
+                "display_name": "event_date"
+            },
+            "type": {
+                "category": "string",
+                "type": "string",
+                "display_name": "type"
+            },
+            "useralt": {
+                "category": "string",
+                "type": "string",
+                "display_name": "useralt"
+            },
+            "metadata": {
+                "category": "string",
+                "type": "string",
+                "display_name": "metadata"
+            },
+            "eventtime": {
+                "category": "string",
+                "type": "string",
+                "display_name": "eventtime"
+            },
+            "tunneltype": {
+                "category": "string",
+                "type": "string",
+                "display_name": "tunneltype"
+            },
+            "tunnelid": {
+                "category": "string",
+                "type": "string",
+                "display_name": "tunnelid"
+            },
+            "tunnelip": {
+                "category": "string",
+                "type": "string",
+                "display_name": "tunnelip"
+            },
+            "user": {
+                "category": "string",
+                "type": "string",
+                "display_name": "user"
+            },
+            "outintf": {
+                "category": "string",
+                "type": "string",
+                "display_name": "outintf"
+            },
+            "level": {
+                "category": "string",
+                "type": "string",
+                "display_name": "level"
+            },
+            "nextstat": {
+                "category": "string",
+                "type": "string",
+                "display_name": "nextstat"
+            },
+            "assignip": {
+                "category": "string",
+                "type": "string",
+                "display_name": "assignip"
+            },
+            "subtype": {
+                "category": "string",
+                "type": "string",
+                "display_name": "subtype"
+            },
+            "vpntunnel": {
+                "category": "string",
+                "type": "string",
+                "display_name": "vpntunnel"
+            },
+            "timeepoch": {
+                "category": "string",
+                "type": "string",
+                "display_name": "timeepoch"
+            }
+        }
+    },
+    "categories": {
+        "logsaving": [
+            {
+                "path": "/data/datastore/sqlite3/plugins/fortigate_1604211382/fortigate_detection_logs",
+                "timeColumn": "timeepoch",
+                "tableName": "fortigate_detection_logs",
+                "cronFrequency": "60",
+                "type": "parquet"
+            }
+         
+        ],
+        "syslogSaving": {
+            "name": "test",
+            "details": [
+                {
+                    "testKey": "value"
+                }
+            ]
+        },
+        "actions": [
+            {
+                "status": 1,
+                "name": "Block IP",
+                "template": "actions.html",
+                "input": "ip",
+                "type": "block_ip",
+                "action_id": "1"
+            }
+        ]
+    }
+}
+

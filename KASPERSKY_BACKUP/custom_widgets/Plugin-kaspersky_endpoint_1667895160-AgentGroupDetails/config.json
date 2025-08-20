@@ -1,0 +1,11 @@
+{
+    "active": true,
+    "widgetName": "Kaspersky- AgentGroupDetails",
+    "widgetSize": 6,
+    "category": "Plugin",
+    "subcategory": null,
+    "chartType": "pie_chart",
+    "information": "Kaspersky- AgentGroupDetails",
+    "config":{"isSum": 0, "isCount": 1, "type": "", "isOrdered": true},
+    "dimensional_fields":{"zAxis": [], "sumFieldName": "", "xAxis": ["Group Details"], "yAxis": []}
+}

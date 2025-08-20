@@ -1,0 +1,151 @@
+<div class="form-group row automationRow">
+    <input id="kaspersky_machine_id" type="hidden" value="" />
+    <div class="col-sm-12">
+        <span style="float: left;">
+            <button type="button" id="kaspersky_isolate" class="btn btn-login anomalyBtn" style="width:auto;" onclick="applyAction('Device Isolation')" disabled="true">Isolate</button>
+            <button type="button" id="kaspersky_unisolate" class="btn btn-login anomalyBtn" style="width:auto;" onclick="applyAction('Device Isolation Remove')" disabled="true">UnIsolate</button>
+        </span>
+    </div>  
+</div>
+<div id="kaspersky_action_message" style="font-size: 11px;color:#aa242f"></div>
+
+
+<script>
+
+    var pluginId          = "__pluginId__"
+    var isolate_pac_ids   = []
+    var unisolate_pac_ids = []
+   
+    $(document).ready(function () {
+        showkasperskySettingsData()
+    })
+       
+    function showkasperskySettingsData(e){
+        var anomalyData = JSON.parse(decodeURIComponent($('.pluginActionTemplateDiv').attr("data-rawdata")))
+        console.log('anomalyData',anomalyData)
+        delete anomalyData['anomaly_group']
+        delete anomalyData['anomalyMetaStatus']
+        // console.log(anomalyData['smac'])
+        mac = anomalyData['smac']
+        ip  = anomalyData['sip']
+        
+        console.log('kaspersky mac',mac)
+        console.log('kaspersky ip',ip)
+        
+        $.ajax({
+            url      : "/plugin/"+pluginId+"/getActionDataForFrontend/" ,
+            data     : { plugin: pluginId,'mac':mac,'ip':ip ,'applied_to_host':anomalyData['hostname'], 'applied_to_ip':ip, 'userID':anomalyData['id']},
+            dataType : 'json',
+            type     : "POST",
+            headers  : { "X-CSRFToken": getCookie("csrftoken") },
+            
+            beforeSend : function(){
+                $(".ajax-loader-360").show();
+            },
+            complete: function(){
+                $(".ajax-loader-360").hide();
+            },
+            
+            success:function(res){
+                if(res.status === "success"){
+                   
+                    var pData = res.data;
+                    console.log('kaspersky pdata', pData)
+                    hostid    = pData['id']
+                    isolated  = pData['isolation_status']
+                    console.log(hostid,isolated,(hostid && (isolated == "notIsolated")))
+                    console.log((hostid && (isolated == "Isolated")))
+                    if(hostid && (isolated == "notIsolated")) {
+                        $("#kaspersky_isolate").prop("disabled", false); 
+                        $("#kaspersky_unisolate").prop("disabled", true); 
+                    }
+                    else if(hostid && (isolated == "isolated")){
+                    
+                        $("#kaspersky_isolate").prop("disabled", true); 
+                        $("#kaspersky_unisolate").prop("disabled", false); 
+                    }
+                    else{
+                        
+                        $("#kaspersky_isolate").prop("disabled", true); 
+                        $("#kaspersky_unisolate").prop("disabled", true); 
+                        toastr.error('Device not in kaspersky', 'Error', {
+                            positionClass : 'toast-bottom-right',
+                            progressBar   : true,
+                        })
+                    }
+                    
+                } else{
+                    toastr.error('Device not in kaspersky', 'Error', {
+                        positionClass: 'toast-bottom-right',
+                        progressBar: true,
+                    })
+                }
+            }
+        });
+    }
+    
+    function applyAction(action){
+        
+        if (!confirm("Are you sure you want to do this?")) {
+            return false;
+        }
+        
+        
+        var data_action = action
+        
+        var anomalyData_action = JSON.parse(decodeURIComponent($('.pluginActionTemplateDiv').attr("data-rawdata")))
+        delete anomalyData_action['anomaly_group']
+        delete anomalyData_action['anomalyMetaStatus']
+        // console.log(anomalyData['smac'])
+        mac            = anomalyData_action['smac']
+        ip             = anomalyData_action['sip']
+        var actionType = 'apply_action'; // same action type from config
+        details        = {"mac":mac, "ip": ip, "isolateFlag": data_action}
+        
+        console.log('details',details)
+        
+        $.ajax({
+            url     : `/plugin/action/${pluginId}/${actionType}/` ,
+            data    : details,
+            dataType: 'json',
+            type    :"POST",
+            headers : { "X-CSRFToken": getCookie("csrftoken") },
+            
+            beforeSend: function(){
+                $(".ajax-loader-360").show();
+            },
+            complete: function(){
+                $(".ajax-loader-360").hide();
+            },
+            success:function(res){
+                console.log('res',res)
+                if(res.status === 'success'){
+                    
+                    $("#kaspersky_isolate").prop('disabled', true);
+                    $("#kaspersky_unisolate").prop('disabled', true);
+                    
+                    api_type = res.type
+                    if(api_type == 'Device Isolation Remove'){
+                        $("#kaspersky_isolate").css("display", "block"); 
+                        $("#kaspersky_unisolate").css("display", "none"); 
+                    }
+                    else if(api_type == 'Device Isolation') {
+                        $("#kaspersky_isolate").css("display", "none"); 
+                        $("#kaspersky_unisolate").css("display", "block"); 
+                    }
+                    toastr.success('Device '+api_type+' action submitted successfully to kaspersky', 'Success', {
+                        positionClass : 'toast-bottom-right',
+                        progressBar   : true,
+                    })
+                }
+                else if (res.status === 'error') {
+                        toastr.error('Action Failed!', 'Error', {
+                            positionClass: 'toast-bottom-right',
+                            progressBar: true,
+                        })
+                    }
+            }
+        });
+    }
+
+</script> 

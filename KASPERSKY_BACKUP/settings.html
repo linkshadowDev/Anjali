@@ -1,0 +1,310 @@
+<style>
+</style>
+<!-- Plugin settings page popup html -->
+<div class="card card-gray" style="margin-bottom: 0;">
+    <div class="card-header">
+        <h3 class="card-title">Settings - __pluginName__</h3>
+        <a href='#' class='modal-close' data-dismiss="modal" style="float: right;">
+        <i class="fa fa-times" aria-hidden="true"></i>
+        </a>
+    </div>
+
+    <div>    
+        <div class="card-body">
+            <!-- Plugin tabs -->
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <!-- Settings tab link-->
+                <li class="nav-item">
+                    <a class="nav-link active" id="__pluginId__-settings-tab" data-toggle="tab" href="#__pluginId__Settings" role="tab" aria-controls="__pluginId__Settings"aria-selected="true">
+                        Settings
+                    </a>
+                </li>
+                <!-- Help tab link -->
+                <li class="nav-item">
+                    <a class="nav-link" id="__pluginId__PluginHelp-tab" data-toggle="tab"
+                        href="#__pluginId__PluginHelp" role="tab" aria-controls="__pluginId__PluginHelp"
+                        aria-selected="false"><i class="fas fa-question-circle"></i> Help </a>
+                </li>
+            </ul>
+            
+            
+            <div class="tab-content" id="myTabContent">
+                <!-- Plugin settings tab contents -->
+                <div class="tab-pane fade show active" id="__pluginId__Settings" role="tabpanel" aria-labelledby="__pluginId__-Settings-tab">
+                    <form role="form" id="__pluginId__SettingsForm" method="POST">
+                        <div class="form-group row">
+                            <div class="col-sm-6 pt-4">
+                                <label>IP Address</label>
+                                <input type="text" class="form-control" name="ipAddress" value="" placeholder="IP Address" required>
+                            </div>
+                            <div class="col-sm-6 pt-4">
+                                <label>Port</label>
+                                <input type="text" class="form-control" name="port" value="13299" placeholder="Port" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <div class="col-sm-12 pt-4">
+                                <label>Username</label>
+                                <input type="text" class="form-control" name="username" value="" placeholder="Username" required>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-sm-12 pt-4">
+                                <label>Password</label>
+                                <input type="password" class="form-control" name="password" value="" placeholder="Password" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-ls-primary">Submit</button>
+                        <button type="button" class="btn btn-secondary __pluginId__ClearFromBtn">Clear</button>
+                        <button type="button" class="btn btn-ls-info" id="__pluginId__TestConBtn">Test Connection</button>
+
+                        <!-- Following uid and pluinid is required for all plugins -->
+                        <input id="pluginDataUid" type="hidden" name="uid" value="">
+                        <input id="pluginIdHidden" type="hidden" name="plugin" value="__pluginId__">
+                    </form>
+                    <div id="__pluginId__ListSettings" class="mt-2">
+                        <table class="table table-bordered table-striped table-hover m-0">
+                            <thead>
+                                <tr>
+                                    
+                                    <th>IP Address</th>
+                                    <th>Port</th>
+                                    <th>Username</th>
+                                    <th>Password</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="4">
+                                        Loading...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            
+                <!-- Plugin Help tab with contents -->
+                <div class="tab-pane fade" id="__pluginId__PluginHelp" role="tabpanel" aria-labelledby="__pluginId__-PluginHelp-tab">
+                    <div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+   
+<script>
+    var pluginId = $("#pluginIdHidden").val();
+    console.log(pluginId);
+
+    $(document).ready(function () {
+        console.log("ready")
+        $('#pluginSettingsModal').on('hidden.bs.modal', function () {
+            document.querySelector('#pluginSettingsModal .modal-dialog').classList.remove('modal-lg');
+        })
+
+        document.querySelector(`#${pluginId}SettingsForm .${pluginId}ClearFromBtn`).addEventListener("click", clearFormFields);
+        $('[data-toggle="popover"]').popover({ html: true });
+        var form = `#${pluginId}SettingsForm`;
+
+        init();
+        function init() {
+            document.querySelector('#pluginSettingsModal .modal-dialog').classList.add('modal-xl');
+            $.ajax({
+                type: "POST",
+                url: `/plugin/${pluginId}/getCustomPluginSettings/`,
+                headers: {"X-CSRFToken": getCookie("csrftoken")},
+                data: {plugin: pluginId},
+                // {data: [{}]}
+                success: (res) => {
+                    const tableEl = document.querySelector(`#${pluginId}ListSettings table tbody`);
+                    var tableHtml = '';
+                    if (res.hasOwnProperty("data")){
+                        const json1 = res.data
+                        if (json1.length > 0)
+                            
+                            
+                            json1.forEach((element, index) => {
+                                console.log(element)
+                                tableHtml += `<tr>
+                                    
+                                    <td>${element.ipAddress}</td>
+                                    <td>${element.port}</td>
+                                    <td>${element.username}</td>
+                                    <td>${element.password}</td>
+                                    
+
+                                    <td>
+                                        <a href='javascript:void(0)' onclick='editSettings(event)' data-uid='${element.uid}' data-full=${encodeURIComponent(JSON.stringify(element))} title="Edit"><i class="fas fa-edit"></i></a>
+                                        <a href='javascript:void(0)' onclick='deleteSettings(event)' data-uid='${element.uid}' title="Delete"><i class="fas fa-trash"></i></a>
+                                    </td>
+                                    </tr>`
+                            });
+                            if (!tableHtml){
+                                tableHtml += `<tr><td colspan="4"> No Settings.</td></tr>`
+                            }
+                            tableEl.innerHTML = tableHtml;
+                        
+                    } else {
+                        // tableEl.innerHTML = tableHtm1
+                        tableEl.innerHTML = "No Data Available.";
+                    }
+                }
+            });
+            $(form).validate({
+                rules: {
+                    port: {
+                        number: true
+                    }
+                },
+                messages: {
+                    port: "Enter a valid port",
+                }
+            });
+            $(form).on("submit", (e) => {
+                e.preventDefault();
+
+                let isValid = $(form).valid();
+
+                data = {};
+                data.pluginId = document.querySelector(`#${pluginId}SettingsForm #pluginIdHidden`).value;
+                data.uid = document.querySelector(`#${pluginId}SettingsForm #pluginDataUid`).value;
+
+                data.ipAddress = document.querySelector(`#${pluginId}SettingsForm input[name="ipAddress"]`).value;
+                data.port = document.querySelector(`#${pluginId}SettingsForm input[name="port"]`).value;
+                data.username = document.querySelector(`#${pluginId}SettingsForm input[name="username"]`).value;
+                data.password = document.querySelector(`#${pluginId}SettingsForm input[name="password"]`).value;
+                
+                               
+                if (isValid){
+                    $.ajax({
+                        type: "POST",
+                        url: `/plugin/${pluginId}/savePluginSettings/`,
+                        headers: {"X-CSRFToken": getCookie("csrftoken")},
+                        data: data,
+                        success: (res) => {
+                            if (res.status == "success"){
+                                toastr.success("Successfully saved.", "Success", {
+                                    positionClass: "toast-bottom-right",
+                                    progressBar: true,
+                                });
+                                if (res.hasOwnProperty("data")){
+                                    const settingsData = res.data;
+                                    let tableHtml = '';
+                                    const tableEl = document.querySelector(`#${pluginId}ListSettings table tbody`);
+                                    settingsData.forEach((element, index) => {
+                                        tableHtml += `<tr>
+                                            
+                                            <td>${element.username}</td>
+                                            <td>${element.ipAddress}</td>
+                                            <td>${element.port}</td>
+                                            <td>
+                                                <a href='javascript:void(0)' onclick='editSettings(event)' data-uid='${element.uid}' data-full=${encodeURIComponent(JSON.stringify(element))} title="Edit"><i class="fas fa-edit"></i></a>
+                                                <a href='javascript:void(0)' onclick='deleteSettings(event)' data-uid='${element.uid}' title="Delete"><i class="fas fa-trash"></i></a>
+                                            </td>
+                                            </tr>`
+                                    });
+                                    if (!tableHtml){
+                                        tableHtml += `<tr><td colspan="4"> No Settings.</td></tr>`
+                                    }
+                                    tableEl.innerHTML = tableHtml
+                                }
+                            } else if (res.status == "error") {
+                                toastr.error("Something went wrong, Please try again later.", "Error", {
+                                    positionClass: "toast-bottom-right",
+                                    progressBar: true,
+                                });
+                            }
+                        }
+                    });
+                } else {
+                    toastr.error("Platform URL is not valid, Please try again with http/https protocol", "Error", {
+                        positionClass: "toast-bottom-right",
+                        progressBar: true,
+                    });
+                }
+            });
+            $(`#${pluginId}TestConBtn`).on("click", (e) => {
+                e.preventDefault;
+
+                let formData = $(form).serialize();
+                
+                $.ajax({
+                    type: "POST",
+                    url: `/plugin/${pluginId}/testConnection/`,
+                    headers: {"X-CSRFToken": getCookie("csrftoken")},
+                    data: formData,
+                    success: (res) => {
+                        if (res.status == "1"){
+                            toastr.success("Connection successful.", "Success", {
+                                positionClass: "toast-bottom-right",
+                                progressBar: true,
+                            });
+                        } else if (res.status == "0") {
+                            toastr.error(res.message, 'Error', {
+                                positionClass: "toast-bottom-right",
+                                progressBar: true,
+                            });
+                        }
+                    }
+                });
+            });
+        }
+    });
+
+    function editSettings(event){
+        let formSettingsData = event.target;
+        if (formSettingsData.tagName !== 'A') {
+            formSettingsData = formSettingsData.closest('a');
+        }
+        formSettingsData = JSON.parse(decodeURIComponent(formSettingsData.dataset.full));
+
+        document.querySelector('#pluginIdHidden').value = formSettingsData.pluginId;
+        document.querySelector(`#${pluginId}SettingsForm #pluginDataUid`).value = formSettingsData.uid;
+
+        document.querySelector(`#${pluginId}SettingsForm input[name="ipAddress"]`).value = formSettingsData.ipAddress;
+        document.querySelector(`#${pluginId}SettingsForm input[name="port"]`).value = formSettingsData.port;
+        document.querySelector(`#${pluginId}SettingsForm input[name="username"]`).value = formSettingsData.username;
+        document.querySelector(`#${pluginId}SettingsForm input[name="password"]`).value = formSettingsData.password;
+        
+    }
+
+    function deleteSettings(event){
+        let el = event.target
+        if (el.tagName !== 'A') {
+            el = el.closest('a')
+        }
+        const uid = el.dataset.uid
+        if (confirm("Do you want to delete?")){
+            $.ajax({
+                type: "POST",
+                url: `/plugin/${pluginId}/deletePluginSettings/`,
+                dataType: "json",
+                headers: {"X-CSRFToken": getCookie("csrftoken")},
+                data: {uid},
+                success: (res) => {
+                    if (res.status == "success") {
+                        toastr.success(`Your request has been submitted.`, "Success", {
+                            positionClass: "toast-bottom-right",
+                            progressBar: true,
+                        });
+                        el.closest('tr').remove()
+                        clearFormFields()
+                    }
+                }
+            });
+        }
+    }
+
+    function clearFormFields() {
+        document.querySelector(`#${pluginId}SettingsForm #pluginDataUid`).value = "";
+        document.querySelector(`#${pluginId}SettingsForm input[name="ipAddress"]`).value = "";
+        document.querySelector(`#${pluginId}SettingsForm input[name="port"]`).value = "";
+        document.querySelector(`#${pluginId}SettingsForm input[name="username"]`).value = "";
+        document.querySelector(`#${pluginId}SettingsForm input[name="password"]`).value = "";
+        
+    }
+</script>

@@ -1,0 +1,11 @@
+{
+    "active": true,
+    "widgetName": "Kaspersky - Devices Count",
+    "widgetSize": 6,
+    "category": "Plugin",
+    "subcategory": null,
+    "chartType":"Data string",
+    "information": "Kaspersky - Devices Count",
+    "config":{"isSum": 0, "isCount": 1, "type": "", "isOrdered": true},
+    "dimensional_fields":{"zAxis": [], "sumFieldName": "", "xAxis": ["Count"], "yAxis": []}
+}

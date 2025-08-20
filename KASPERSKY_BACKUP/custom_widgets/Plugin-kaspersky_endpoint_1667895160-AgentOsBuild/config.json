@@ -1,0 +1,11 @@
+{
+    "active": true,
+    "widgetName": "Kaspersky OS Build Details",
+    "widgetSize": 6,
+    "category": "Plugin",
+    "subcategory": null,
+    "chartType": "Table",
+    "information": "Kaspersky OS Build Details",
+    "config":{"isSum": 0, "isCount": 0, "type": "", "isOrdered": true},
+    "dimensional_fields":{"zAxis": [], "sumFieldName": "", "xAxis": ["Agent","Agent Windows Name","Os","Os Build"], "yAxis": []}
+}
