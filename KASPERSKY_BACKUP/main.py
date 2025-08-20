@@ -716,22 +716,16 @@ def find_groups(server):
     oChunkAccessor = KlAkChunkAccessor (server)    
     nCount = oChunkAccessor.GetItemsCount(strAccessor).RetVal()
     # print("Found groups for query string:", nCount)
-    oResult = KlAkArray([])
-    # while nStart < nCount:
-    oChunk = oChunkAccessor.GetItemsChunk(strAccessor, nStart, nStep)
-    oGroups = oChunk.OutPar('pChunk')['KLCSP_ITERATOR_ARRAY']
     
     while nStart < nCount:
+        oChunk = oChunkAccessor.GetItemsChunk(strAccessor, nStart, nStep)
+        oGroups = oChunk.OutPar('pChunk')['KLCSP_ITERATOR_ARRAY']
+
         for oObj in oGroups:
             group_dict[oObj["name"]] = oObj["id"]
            
-            # if oObj["name"] == 'KATA':
-            #     oResult.Add(str(oObj.GetValue("id")))
-            # if oObj["name"] == 'Managed Devices':
-            #     oResult.Add(str(oObj.GetValue("id")))
-        nStart += nStep
+        nStart += len(oGroups)
     
-    # return oResult
     return group_dict
     
 #----------------------------#
@@ -1681,29 +1675,27 @@ def action_functions(action = '', data={}):
                 ip   = data.get('ip','')
                 host = getHostFromDb(mac)
                 
-                # hostId = host.get('host_id','')
-                # hostaddress = host.get('host_FQDN_name','')
-                hostaddress = "wdesktop-pjs63al.linkshadow.local"
-                hostId = "901bc4b5-d80c-4f95-ad84-60cacd37462f"
+                hostId = host.get('host_id','')
+                hostaddress = host.get('host_FQDN_name','')
                 
                 strIsolate = 'Network isolation'
                 strUnblock = 'Termination of network isolation'
                 pTaskData = FindHostTask(server,hostId,strIsolate)
                 print(pTaskData)
                 
-                # taskTsId = pTaskData['TASK_UNIQUE_ID']
+                taskTsId = pTaskData['TASK_UNIQUE_ID']
 
-                # strProductName = pTaskData['TASKID_PRODUCT_NAME']
+                strProductName = pTaskData['TASKID_PRODUCT_NAME']
 
-                # strProductVersion = pTaskData['TASKID_VERSION']
+                strProductVersion = pTaskData['TASKID_VERSION']
 
-                # nagent = CreteGatewayToHost(server, server_url, hostId)
+                nagent = CreteGatewayToHost(server, server_url, hostId)
     
-                # nagHstCtl = KlAkNagHstCtl(nagent)
+                nagHstCtl = KlAkNagHstCtl(nagent)
 
-                # StartHostTask(nagHstCtl, taskTsId, strProductName, strProductVersion)
+                StartHostTask(nagHstCtl, taskTsId, strProductName, strProductVersion)
 
-                # WaitTaskCompletion(nagHstCtl, taskTsId, strProductName, strProductVersion)
+                WaitTaskCompletion(nagHstCtl, taskTsId, strProductName, strProductVersion)
 
 
 #----------------------------#
