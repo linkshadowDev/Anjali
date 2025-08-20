@@ -794,21 +794,37 @@ def parse_kasp_host_data(data):
       
         dict_host['cloud_edr_status'] = str(host_data.GetValue("KLHST_WKS_CEDR_STATUS"))if 'KLHST_WKS_CEDR_STATUS' in host_data else ''      
 
-        host_created = str(host_data.GetValue("KLHST_WKS_CREATED")['value']) if 'KLHST_WKS_CREATED'  in host_data else " "
-        h_time =host_created.replace("T", " ").replace("Z","")
-        dict_host['host_created'] = dateutil.parser.parse(h_time).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%Y/%m/%d %H:%M:%S")
+        host_created = str(host_data.GetValue("KLHST_WKS_CREATED")['value']) if 'KLHST_WKS_CREATED' in host_data else ""
+        if host_created:
+            h_time = host_created.replace("T", " ").replace("Z","")
+            dict_host['host_created'] = dateutil.parser.parse(h_time).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%Y/%m/%d %H:%M:%S")
+        else:
+            dict_host['host_created'] = ""
         
-        host_info_time = str(host_data.GetValue('KLHST_WKS_LAST_INFOUDATE')['value']) if 'KLHST_WKS_LAST_INFOUDATE' in host_data else " "
-        hi_time = host_info_time.replace("T", " ").replace("Z","")
-        dict_host['last_updated_hostinfo_time'] = dateutil.parser.parse(hi_time).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%Y/%m/%d %H:%M:%S")if 'KLHST_WKS_LAST_INFOUDATE' in host_data else " "
+        host_info_time = str(host_data.GetValue('KLHST_WKS_LAST_INFOUDATE')['value']) if 'KLHST_WKS_LAST_INFOUDATE' in host_data else ""
+        if host_info_time:
+            hi_time = host_info_time.replace("T", " ").replace("Z","")
+            dict_host['last_updated_hostinfo_time'] = dateutil.parser.parse(hi_time).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%Y/%m/%d %H:%M:%S")
+        else:
+            dict_host['last_updated_hostinfo_time'] = ""
 
         last_visible = str(host_data.GetValue('KLHST_WKS_LAST_VISIBLE')['value']) if 'KLHST_WKS_LAST_VISIBLE' in host_data else ''
-        l_seen = last_visible.replace("T", " ").replace("Z","")
-        dict_host['last_seen'] =dateutil.parser.parse(l_seen).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%Y/%m/%d %H:%M:%S")if 'KLHST_WKS_LAST_VISIBLE' in host_data else ''
+        if last_visible:
+            l_seen = last_visible.replace("T", " ").replace("Z","")
+            dict_host['last_seen'] =dateutil.parser.parse(l_seen).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%Y/%m/%d %H:%M:%S")
+            dict_host['time'] = dateutil.parser.parse(l_seen).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%s")
+            dict_host['timeepoch'] = dateutil.parser.parse(l_seen).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%s")
+        else:
+            dict_host['last_seen'] = ""
+            dict_host['time'] = ""
+            dict_host['timeepoch'] = ""
 
         anti_v_update = str(host_data.GetValue('KLHST_WKS_LAST_UPDATE')['value']) if 'KLHST_WKS_LAST_UPDATE' in host_data else ''
-        an_vir_update =anti_v_update.replace("T", " ").replace("Z","")
-        dict_host['last_antivirus_update_time'] = dateutil.parser.parse(an_vir_update).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%Y/%m/%d %H:%M:%S")if 'KLHST_WKS_LAST_UPDATE' in host_data else ''
+        if anti_v_update:
+            an_vir_update =anti_v_update.replace("T", " ").replace("Z","")
+            dict_host['last_antivirus_update_time'] = dateutil.parser.parse(an_vir_update).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%Y/%m/%d %H:%M:%S")
+        else:
+            dict_host['last_antivirus_update_time'] = ""
 
         platform_dict ={'-1':'Unknown', '0' : 'MSDOS, Windows 3.xx, Windows 9x/Me' ,'1' :'OS/2','2' :'Windows NT/2000/XP/2003/Vista','3'  :'OSF' ,'4'  : 'VMS' ,'5'  :'Novell', '6'  : 'Linux','7'  :'BSD' ,'8'  :'Windows Mobile','9'  :'Symbian Mobile','10' :'MAC OS','11' :'BlackBerry OS','12' :'Android OS','13':'iOS' ,'14':'Windows Phone OS','15': 'UEFI embedded','16' : 'Kaspersky OS',"999":""}
         p_typ = str(host_data.GetValue('KLHST_WKS_PTYPE')) if 'KLHST_WKS_PTYPE' in host_data else ''
@@ -816,8 +832,11 @@ def parse_kasp_host_data(data):
         dict_host['platform_type_str'] = str(p_typ_val)
         
         scan_date =str(host_data.GetValue('KLHST_WKS_LAST_FULLSCAN')['value']) if 'KLHST_WKS_LAST_FULLSCAN' in host_data else ''
-        scan = scan_date.replace("T", " ").replace("Z","")
-        dict_host['last_full_scan'] = dateutil.parser.parse(scan).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%Y/%m/%d %H:%M:%S")if 'KLHST_WKS_LAST_FULLSCAN' in host_data else ''
+        if scan_date:
+            scan = scan_date.replace("T", " ").replace("Z","")
+            dict_host['last_full_scan'] = dateutil.parser.parse(scan).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%Y/%m/%d %H:%M:%S")
+        else:
+            dict_host['last_full_scan'] = ""
       
         real_time_prot_dict ={'0' : "Unknown","1" : "Stopped","2" : "Suspended","3" : "Starting","4" :"Running (if anti-virus application does not support categories of state Running)","5" :"Running with maximum protection","6" : "Running for maximum speed","7" : "Running with recommended settings","8" : "Running with custom settings","9" : "Failure","999":""}
         real_time = str(host_data.GetValue('KLHST_WKS_RTP_STATE')) if 'KLHST_WKS_RTP_STATE' in host_data else ''
@@ -877,15 +896,13 @@ def parse_kasp_host_data(data):
         windows_stat = str(host_data.GetValue('KLHST_WKS_WINDOMAIN_TYPE')) if 'KLHST_WKS_WINDOMAIN_TYPE' in host_data else ''
         dict_host['windows_domain_type_str']  =  str(windows_dict.get(windows_stat,'999'))
         
-        dict_host['time'] = dateutil.parser.parse(l_seen).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%s")
-        dict_host['timeepoch'] = dateutil.parser.parse(l_seen).replace(tzinfo=pytz.UTC).astimezone(dateutil.tz.tzlocal()).strftime("%s")
-        
        
         sql_query += "INSERT OR REPLACE INTO kaspersky_asset_info "
         sql_query += "('{}')".format("','".join(KASP_HOST_KEYS))
     
         sql_query += ' VALUES (' + "'" + "', '".join([str(dict_host[i]).strip().replace("'", "").replace("None", "")  for i in KASP_HOST_KEYS]) + "'" + ');\n'
 
+        update_entity_api(dict_host)
         sql_query_list.append(sql_query) 
     
     write_to_sql(sql_query_list,'kaspersky_asset_info')
@@ -913,7 +930,66 @@ def write_to_sql(sql_queries,table_name):
             pass
     con.commit()
     con.close()
-# return {"status":"success","message":"Success"}
+
+def update_entity_api(host_data):
+    """
+    Updates the entity API with the given host data.
+    """
+    try:
+        last_seen = int(dateutil.parser.parse(host_data.get('last_seen')).strftime('%s')) if host_data.get('last_seen') else None
+        first_seen = int(dateutil.parser.parse(host_data.get('host_created')).strftime('%s')) if host_data.get('host_created') else None
+        os_version = f"{host_data.get('os_major_ver')}.{host_data.get('os_minor_ver')}" if host_data.get('os_major_ver') and host_data.get('os_minor_ver') else None
+    except Exception as e:
+        print_lib(f"Error parsing date/version for entity API: {e}", 'ERROR')
+        return
+
+    payload = {
+        "entity": {
+            "macAddress": host_data.get('source_mac'),
+            "hostname": host_data.get('host_name'),
+            "ipAddress": host_data.get('source_ip'),
+            "lastSeen": last_seen,
+            "source": "network",
+            "subSource": "staticSubnet",
+            "sensor": "master",
+            "firstSeen": first_seen,
+            "isManaged": None,
+            "isCritical": None,
+            "isWatched": None,
+            "subnet": None,
+            "subnetMask": None,
+            "lastSeenDHCP": None,
+            "lastSeenARP": None,
+            "lastSeenStatic": None
+        },
+        "classification": {
+            "probability": 1,
+            "classification": None,
+            "category": None,
+            "type": None
+        },
+        "operatingSystem": {
+            "probability": 1,
+            "osName": host_data.get('os_name'),
+            "subOSName": None,
+            "version": os_version
+        },
+        "endpointSecurity": {
+            "probability": 1,
+            "endpointSecurity": "Kaspersky-endpoint"
+        },
+        "entityInnerData": {},
+        "entityAttrs": {},
+        "entityCustomAttrs": {},
+        "forceUpdate": False
+    }
+
+    try:
+        response = post_request('http://localhost/entity/', data=json.dumps(payload), headers={'Content-Type': 'application/json'})
+        if response.status_code != 200:
+            print_lib(f"Failed to update entity API. Status code: {response.status_code}, Response: {response.text}", 'ERROR')
+    except Exception as e:
+        print_lib(f"Error calling entity API: {e}", 'ERROR')
 
 #----------------------------#
 #     Event/Threat Detection
